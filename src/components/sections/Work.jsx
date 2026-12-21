@@ -5,7 +5,7 @@ import { FaGithub } from 'react-icons/fa6';
 import { projects } from '../../data/portfolio.js';
 import SectionHeader from '../ui/SectionHeader.jsx';
 import { EASE } from '../ui/Reveal.jsx';
-import ProjectPreview from '../ui/ProjectPreview.jsx';
+import ProjectPreview, { getShots } from '../ui/ProjectPreview.jsx';
 import TechBadge from '../ui/TechBadge.jsx';
 import { getLenis } from '../../hooks/useSmoothScroll.js';
 import { trackSpotlight } from '../../hooks/spotlight.js';
@@ -74,6 +74,56 @@ function ProjectCard({ project, index, onOpen, reduced }) {
         </div>
       </div>
     </m.article>
+  );
+}
+
+function CaseMedia({ project }) {
+  const shots = getShots(project);
+  const [active, setActive] = useState(0);
+  const shot = shots[active];
+
+  return (
+    <figure className="case-media">
+      <ProjectPreview project={project} variant="dialog" shot={shot} />
+      {(shots.length > 1 || shot?.caption) && (
+        <div className="case-media-foot">
+          {shot?.caption && (
+            <figcaption className="case-caption" aria-live="polite">
+              {shots.length > 1 && (
+                <span className="case-caption-count">
+                  {String(active + 1).padStart(2, '0')} / {String(shots.length).padStart(2, '0')}
+                </span>
+              )}
+              {shot.caption}
+            </figcaption>
+          )}
+          {shots.length > 1 && (
+            <div className="case-thumbs" role="group" aria-label={`${project.title} screenshots`}>
+              {shots.map((item, i) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  className={`case-thumb${i === active ? ' is-active' : ''}`}
+                  aria-pressed={i === active}
+                  aria-label={`Screenshot ${i + 1}: ${item.caption || project.title}`}
+                  onClick={() => setActive(i)}
+                >
+                  <img
+                    src={item.thumb || item.src}
+                    alt=""
+                    width={item.width}
+                    height={item.height}
+                    loading="lazy"
+                    decoding="async"
+                    style={item.position ? { objectPosition: item.position } : undefined}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </figure>
   );
 }
 
@@ -220,7 +270,7 @@ function CaseStudyDialog({ project, allProjects, onSelect, onClose }) {
             </div>
           </header>
 
-          <ProjectPreview key={project.slug} project={project} variant="dialog" />
+          <CaseMedia key={project.slug} project={project} />
 
           <div className="case-grid">
             <section className="case-block case-block--wide">

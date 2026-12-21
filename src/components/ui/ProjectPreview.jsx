@@ -195,12 +195,27 @@ function Composition({ project }) {
   }
 }
 
-export default function ProjectPreview({ project, variant = 'card' }) {
-  const [imageFailed, setImageFailed] = useState(false);
+// Every screenshot a project has: its gallery, or the single legacy `image`.
+export function getShots(project) {
+  if (project.gallery?.length) return project.gallery;
+  return project.image ? [{ src: project.image, width: 1280, height: 800 }] : [];
+}
+
+const IMAGE_SIZES = {
+  dialog: '(max-width: 1020px) 92vw, 900px',
+  featured: '(max-width: 760px) 92vw, 720px',
+  card: '(max-width: 760px) 92vw, 460px'
+};
+
+export default function ProjectPreview({ project, variant = 'card', shot: shotProp }) {
+  const [failedSrc, setFailedSrc] = useState(null);
   const rootRef = useRef(null);
   const reduced = useReducedMotion();
-  const showImage = Boolean(project.image && !imageFailed);
+  const shots = getShots(project);
+  const shot = shotProp || shots[0];
+  const showImage = Boolean(shot && failedSrc !== shot.src);
   const meta = PREVIEW_META[project.tone] || PREVIEW_META.platform;
+  const label = showImage && shot.alt ? shot.alt : `${project.title} interface preview`;
 
   const onPointerMove = event => {
     if (reduced || event.pointerType !== 'mouse' || !rootRef.current) return;
@@ -230,7 +245,7 @@ export default function ProjectPreview({ project, variant = 'card' }) {
       onPointerLeave={onPointerLeave}
     >
       <div className="pp-backdrop" aria-hidden="true" />
-      <div className="pp-window" role="img" aria-label={`${project.title} interface preview`}>
+      <div className="pp-window" role="img" aria-label={label}>
         <div className="pp-bar" aria-hidden="true">
           <span className="pp-dots">
             <i />
@@ -238,19 +253,24 @@ export default function ProjectPreview({ project, variant = 'card' }) {
             <i />
           </span>
           <span className="pp-url">{project.windowLabel}</span>
+          {variant !== 'dialog' && shots.length > 1 && <span className="pp-count">{shots.length} screens</span>}
         </div>
 
         {showImage ? (
           <div className="pp-shot">
             <img
+              key={shot.src}
               className="pp-image"
-              src={project.image}
+              src={shot.src}
+              srcSet={shot.srcSet}
+              sizes={shot.srcSet ? IMAGE_SIZES[variant] || IMAGE_SIZES.card : undefined}
               alt=""
               loading="lazy"
               decoding="async"
-              width="1280"
-              height="800"
-              onError={() => setImageFailed(true)}
+              width={shot.width}
+              height={shot.height}
+              style={shot.position ? { objectPosition: shot.position } : undefined}
+              onError={() => setFailedSrc(shot.src)}
             />
           </div>
         ) : (

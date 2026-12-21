@@ -84,7 +84,20 @@ export const about = {
 
 // Project previews: drop a real screenshot in /public/projects/<slug>.webp and set
 // `image` to render it (it falls back to the illustrated preview if it fails to load).
+// `gallery`: several screenshots for the case study. The first one is the card cover.
+// Each needs <name>.webp plus an 800px-wide <name>-800.webp in /public/projects.
 // `repo` / `demo`: set real URLs to render the buttons. null = button hidden.
+const shot = (name, width, height, alt, caption, position) => ({
+  src: `/projects/${name}.webp`,
+  srcSet: `/projects/${name}-800.webp 800w, /projects/${name}.webp ${width}w`,
+  thumb: `/projects/${name}-800.webp`,
+  width,
+  height,
+  alt,
+  caption,
+  position
+});
+
 export const projects = [
   {
     slug: 'shayvera',
@@ -150,7 +163,23 @@ export const projects = [
     outcome:
       'Replaced legacy bottlenecks and dated screens with a cohesive UI system, upgraded architecture and reliable distributor-to-Tally workflows.',
     technologies: ['React', 'NestJS', 'TypeScript', 'PostgreSQL', 'Docker', 'nginx'],
-    image: null,
+    gallery: [
+      shot(
+        'beat-orders',
+        1600,
+        784,
+        'BEAT 2.0 orders list with date and status filters, searchable columns, order status badges and per-order actions.',
+        'Orders list: date and status filters, searchable columns and per-order actions.',
+        'left top'
+      ),
+      shot(
+        'beat-login',
+        1600,
+        771,
+        'BEAT 2.0 sign-in screen with the gold BEAT logo over an illustrated distribution-network background.',
+        'Sign-in screen from the redesigned interface.'
+      )
+    ],
     repo: null,
     demo: null
   },
@@ -183,7 +212,30 @@ export const projects = [
     outcome:
       'Consolidated 22 manual HR onboarding documents into one role-secured, 16-step digital workflow with real-time progress visibility.',
     technologies: ['Oracle APEX', 'Oracle Database', 'PL/SQL', 'ORDS', 'JavaScript'],
-    image: null,
+    gallery: [
+      shot(
+        'aarambh-login',
+        1600,
+        734,
+        'Aarambh sign-in page with the Aditya Birla Hindalco logo and the line "Every great career begins with a strong onboarding."',
+        'Branded sign-in for the onboarding portal.'
+      ),
+      shot(
+        'aarambh-dashboard',
+        1207,
+        580,
+        'Aarambh HR dashboard showing total, completed and pending invitations, monthly and yearly invitation charts, and department-wise invitees.',
+        'HR dashboard: invitation status, monthly trends and department-wise invitees.',
+        'left top'
+      ),
+      shot(
+        'aarambh-onboarding',
+        1237,
+        618,
+        'Aarambh onboarding stepper on the Declarations step, listing the policy documents a new joiner must read and accept.',
+        'Declarations step: policy documents to read and accept before final review.'
+      )
+    ],
     repo: null,
     demo: null
   },
