@@ -28,7 +28,7 @@ export const hero = {
   headline: ['I turn complex', 'ideas into', 'products'],
   accent: 'that work.',
   // Rendered as one sentence; `accent` is highlighted.
-  tagline: { lead: 'Engineering ideas into', accent: 'impactful digital experiences.' },
+  tagline: { lead: 'Engineering', accent: 'impactful digital experiences.' },
   intro: "Hi, I'm Sahil Ali. I design, develop, and deploy scalable software solutions that solve real-world problems.",
   focus: ['Full-Stack Development', 'AI & Automation', 'System Engineering', 'Cloud & Deployment']
 };
