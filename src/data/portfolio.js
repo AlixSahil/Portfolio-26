@@ -165,14 +165,6 @@ export const projects = [
     technologies: ['React', 'NestJS', 'TypeScript', 'PostgreSQL', 'Docker', 'nginx'],
     gallery: [
       shot(
-        'beat-orders',
-        1600,
-        784,
-        'BEAT 2.0 orders list with date and status filters, searchable columns, order status badges and per-order actions.',
-        'Orders list: date and status filters, searchable columns and per-order actions.',
-        'left top'
-      ),
-      shot(
         'beat-login',
         1600,
         771,
@@ -180,11 +172,20 @@ export const projects = [
         'Sign-in screen from the redesigned interface.'
       ),
       shot(
-        'beat-signin-card',
-        1071,
-        868,
-        'Close-up of the BEAT 2.0 sign-in card: gold BEAT 2.0 logo, username and password fields, remember me, forgot password and a gold Sign In button.',
-        'Sign-in card up close: gold branding, remember me and password reset.'
+        'beat-home',
+        1600,
+        766,
+        'BEAT 2.0 home screen with the Actions menu open, listing modules such as Depo Verification, DSR, DTR, Invoice, Opening Stock, Orders, Rate Master and sub-sale reports, over a dark Minu Marketing backdrop.',
+        'Home screen with the Actions menu: DSR, invoicing, orders, stock and sub-sale modules.',
+        'left top'
+      ),
+      shot(
+        'beat-orders',
+        1600,
+        784,
+        'BEAT 2.0 orders list with date and status filters, searchable columns, order status badges and per-order actions.',
+        'Orders list: date and status filters, searchable columns and per-order actions.',
+        'left top'
       )
     ],
     repo: null,
@@ -339,6 +340,13 @@ export const projects = [
         730,
         'Smart Inventory Tracker sign-in page with the Aditya Birla Hindalco logo on a red concentric-arc background.',
         'Branded sign-in for the Smart Inventory Tracker.'
+      ),
+      shot(
+        'inventory-home',
+        1600,
+        747,
+        'Smart Inventory Tracker home page with a menu for the P&B dashboard, P&B items, CAPEX items, item-wise ledger report and item issue report, and cards for P&B Inventory and CAPEX Assets.',
+        'Home: P&B inventory and CAPEX assets, with dashboard, ledger and issue reports.'
       )
     ],
     repo: null,

@@ -2538,7 +2538,8 @@ main:focus {
 
   .case-thumbs {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
   }
 
   .case-thumb {
