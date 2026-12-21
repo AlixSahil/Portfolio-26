@@ -437,9 +437,9 @@ export const certifications = [
 
 export const skillGroups = [
   { id: 'frontend', title: 'Frontend', skills: ['React', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Tailwind CSS'] },
-  { id: 'backend', title: 'Backend', skills: ['Node.js', 'Express', 'Next.js', 'Django', 'FastAPI'] },
+  { id: 'backend', title: 'Backend', skills: ['Node.js', 'Express', 'NestJS', 'Next.js', 'Django', 'FastAPI'] },
   { id: 'languages', title: 'Languages', skills: ['Python', 'Java', 'C', 'SQL', 'PL/SQL'] },
-  { id: 'databases', title: 'Databases', skills: ['Oracle', 'PostgreSQL', 'MySQL', 'MongoDB', 'Firebase'] },
+  { id: 'databases', title: 'Databases', skills: ['Oracle', 'PostgreSQL', 'MySQL', 'MongoDB', 'Firebase', 'Prisma'] },
   { id: 'engineering', title: 'Software Engineering', skills: ['OOP', 'DSA', 'System Design', 'SDLC', 'Optimization'] },
   { id: 'tools', title: 'Tools', skills: ['Git', 'Docker', 'Oracle APEX', 'WordPress', 'VPS'] },
   { id: 'ai', title: 'AI & Automation', skills: ['Claude', 'ChatGPT', 'GitHub Copilot', 'Google Antigravity', 'n8n'] }
