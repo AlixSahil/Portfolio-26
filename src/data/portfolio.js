@@ -268,7 +268,31 @@ export const projects = [
     outcome:
       'Established a single audit-ready source of truth for calibration schedules, tolerance deviations and compliance reporting.',
     technologies: ['Oracle APEX', 'Oracle Database', 'PL/SQL', 'REST APIs', 'Tailwind CSS', 'JavaScript'],
-    image: null,
+    gallery: [
+      shot(
+        'icms-home',
+        1600,
+        752,
+        'ICMS home page with the Hindalco logo, the main menu (master calibrator, plant instruments, calibration log book, maintenance logbook, reports) and a welcome panel describing the system.',
+        'Home: one menu for calibrators, plant instruments, calibration logs, maintenance and reports.'
+      ),
+      shot(
+        'icms-report-date',
+        1600,
+        803,
+        'ICMS calibration report filtered by a start and end date, showing an instrument calibration report with readings, deviation and a Download PDF button.',
+        'Calibration report by date range, downloadable as PDF.',
+        'left top'
+      ),
+      shot(
+        'icms-report-id',
+        1600,
+        817,
+        'ICMS calibration report looked up by instrument ID, showing calibration range, dates, master calibrator, deviation, readings and remarks, with a Print button.',
+        'Calibration report by instrument ID: readings, deviation and next due date, ready to print.',
+        'left top'
+      )
+    ],
     repo: null,
     demo: null
   },
