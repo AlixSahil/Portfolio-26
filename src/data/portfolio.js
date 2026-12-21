@@ -27,9 +27,9 @@ export const hero = {
   eyebrow: ['Software Engineer', 'Full-Stack Developer'],
   headline: ['I turn complex', 'ideas into', 'products'],
   accent: 'that work.',
-  tagline: ['I build.', 'I engineer.', 'I ship.'],
-  intro:
-    "I'm Sahil Ali, a Software Engineer focused on building scalable web applications, intelligent automation, and practical digital solutions — from the first line of code to production deployment.",
+  // Rendered as one sentence; `accent` is highlighted.
+  tagline: { lead: 'Engineering ideas into', accent: 'impactful digital experiences.' },
+  intro: "Hi, I'm Sahil Ali. I design, develop, and deploy scalable software solutions that solve real-world problems.",
   focus: ['Full-Stack Development', 'AI & Automation', 'System Engineering', 'Cloud & Deployment']
 };
 

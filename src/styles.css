@@ -1135,22 +1135,16 @@ main:focus {
 
 /* "I build. I engineer. I ship." */
 .hero-tagline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2em 0.45em;
   margin-top: clamp(14px, 2.2vh, 24px);
   font-size: clamp(1.15rem, 0.85rem + 1.3vw, 2rem);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.15;
   color: var(--text-2);
+  text-wrap: balance;
 }
 
 .hero-tagline span {
-  display: inline-block;
-}
-
-.hero-tagline span:last-child {
   color: var(--accent-fg);
 }
 

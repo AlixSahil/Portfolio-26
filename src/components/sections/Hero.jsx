@@ -116,13 +116,9 @@ export default function Hero() {
           })}
         </h1>
 
-        <p className="hero-tagline">
-          {hero.tagline.map((phrase, i) => (
-            <m.span key={phrase} {...fadeUp(0.45 + i * 0.14)}>
-              {phrase}
-            </m.span>
-          ))}
-        </p>
+        <m.p className="hero-tagline" {...fadeUp(0.45)}>
+          {hero.tagline.lead} <span>{hero.tagline.accent}</span>
+        </m.p>
 
         <div className="hero-bottom">
           <div className="hero-lead">
