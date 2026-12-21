@@ -54,7 +54,7 @@ export const navItems = [
 
 export const about = {
   statement:
-    'I turn slow, manual processes into fast, reliable software that teams actually want to use. Built end to end, from the database to the interface.',
+    'I build software people rely on every day, and I care as much about how it feels to use as how it runs.',
   paragraphs: [
     'My work sits close to real operational problems — inventory visibility, employee onboarding, distribution workflows, reporting and automation — built across modern web stacks, REST APIs, databases and AI-assisted tooling.'
   ],
