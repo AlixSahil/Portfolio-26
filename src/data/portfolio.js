@@ -6,7 +6,7 @@
 export const profile = {
   name: 'Sahil Ali',
   firstName: 'Sahil',
-  role: 'Full-Stack Software Developer',
+  role: 'Software Engineer · Full-Stack Developer',
   location: 'Ranchi, Jharkhand, India',
   locationShort: 'Ranchi, IN',
   email: 'alisahil8210@gmail.com',
@@ -19,6 +19,18 @@ export const profile = {
   linkedinHandle: 'sahilali8210',
   // From the existing contact copy: "Open to full-time roles, freelance projects, and good conversations."
   availability: 'Open to full-time roles & freelance projects'
+};
+
+// Hero copy. `headline` lines are revealed one after another; `accent` is the italic
+// phrase that ends the last line.
+export const hero = {
+  eyebrow: ['Software Engineer', 'Full-Stack Developer'],
+  headline: ['I turn complex', 'ideas into', 'products'],
+  accent: 'that work.',
+  tagline: ['I build.', 'I engineer.', 'I ship.'],
+  intro:
+    "I'm Sahil Ali, a Software Engineer focused on building scalable web applications, intelligent automation, and practical digital solutions — from the first line of code to production deployment.",
+  focus: ['Full-Stack Development', 'AI & Automation', 'System Engineering', 'Cloud & Deployment']
 };
 
 // Professional positioning — shown in the hero marquee.

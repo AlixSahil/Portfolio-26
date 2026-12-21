@@ -2,17 +2,14 @@ import React, { useRef } from 'react';
 import { m, useScroll, useTransform } from 'motion/react';
 import { LuArrowRight, LuArrowDown, LuDownload } from 'react-icons/lu';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
-import { profile, experience, education } from '../../data/portfolio.js';
+import { profile, hero } from '../../data/portfolio.js';
 import MagneticLink from '../ui/MagneticLink.jsx';
 import { EASE } from '../ui/Reveal.jsx';
 import useReducedMotion from '../../hooks/useReducedMotion.js';
 
-// Headline lines are revealed from behind a mask, one after another.
-const headline = [
-  { text: 'Software that' },
-  { text: 'real businesses' },
-  { text: 'run on.', accent: true }
-];
+// Headline lines are revealed from behind a mask, one after another. The last line ends
+// with the italic accent phrase.
+const headlineLabel = `${hero.headline.join(' ')} ${hero.accent}`;
 
 const lineVariants = {
   hidden: { y: '110%' },
@@ -58,10 +55,6 @@ export default function Hero() {
     delete ref.current.dataset.hovering;
   };
 
-  const current = experience[0];
-  const previous = experience[1];
-  const degree = education[0];
-
   return (
     <section
       id="top"
@@ -91,27 +84,50 @@ export default function Hero() {
             {profile.availability}
           </m.p>
           <m.p className="hero-identity" {...fadeUp(0.08)}>
-            <span>{profile.name}</span>
-            <span className="hero-identity-sep" aria-hidden="true">/</span>
-            <span>{profile.role}</span>
+            {hero.eyebrow.map((item, i) => (
+              <React.Fragment key={item}>
+                {i > 0 && (
+                  <span className="hero-identity-sep" aria-hidden="true">
+                    ·
+                  </span>
+                )}
+                <span>{item}</span>
+              </React.Fragment>
+            ))}
           </m.p>
         </div>
 
-        <h1 id="hero-title" className="hero-title" aria-label="Software that real businesses run on.">
-          {headline.map((line, i) => (
-            <span className="line-mask" key={line.text} aria-hidden="true">
-              <m.span className={`line${line.accent ? ' line--accent' : ''}`} custom={i} variants={lineVariants} initial="hidden" animate="visible">
-                {line.accent ? <em>{line.text}</em> : line.text}
-              </m.span>
-            </span>
-          ))}
+        <h1 id="hero-title" className="hero-title" aria-label={headlineLabel}>
+          {hero.headline.map((text, i) => {
+            const isLast = i === hero.headline.length - 1;
+            return (
+              <span className="line-mask" key={text} aria-hidden="true">
+                <m.span className={`line${isLast ? ' line--accent' : ''}`} custom={i} variants={lineVariants} initial="hidden" animate="visible">
+                  {text}
+                  {isLast && (
+                    <>
+                      {' '}
+                      <em>{hero.accent}</em>
+                    </>
+                  )}
+                </m.span>
+              </span>
+            );
+          })}
         </h1>
+
+        <p className="hero-tagline">
+          {hero.tagline.map((phrase, i) => (
+            <m.span key={phrase} {...fadeUp(0.45 + i * 0.14)}>
+              {phrase}
+            </m.span>
+          ))}
+        </p>
 
         <div className="hero-bottom">
           <div className="hero-lead">
             <m.p className="hero-intro" {...slideUp(0.1)}>
-              I&apos;m {profile.firstName}, a full-stack software developer building enterprise applications, REST APIs,
-              automation platforms and AI-powered tools, from database schema to deployment.
+              {hero.intro}
             </m.p>
 
             <m.div className="hero-actions" {...fadeUp(0.35)}>
@@ -140,36 +156,14 @@ export default function Hero() {
             </m.div>
           </div>
 
-          <m.dl className="hero-meta" {...fadeUp(0.45)}>
-            <div>
-              <dt>Currently</dt>
-              <dd>
-                {current.role}
-                <span>{current.company}</span>
-              </dd>
-            </div>
-            <div>
-              <dt>Previously</dt>
-              <dd>
-                {previous.role}
-                <span>{previous.company}</span>
-              </dd>
-            </div>
-            <div>
-              <dt>Education</dt>
-              <dd>
-                {degree.short}
-                <span>BIT Mesra</span>
-              </dd>
-            </div>
-            <div>
-              <dt>Based in</dt>
-              <dd>
-                Ranchi
-                <span>Jharkhand, India</span>
-              </dd>
-            </div>
-          </m.dl>
+          <m.ul className="hero-meta hero-focus" aria-label="Focus areas" {...fadeUp(0.45)}>
+            {hero.focus.map((item, i) => (
+              <li key={item}>
+                <span className="focus-index">{String(i + 1).padStart(2, '0')}</span>
+                <span className="focus-label">{item}</span>
+              </li>
+            ))}
+          </m.ul>
         </div>
       </m.div>
 

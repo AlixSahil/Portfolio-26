@@ -1098,9 +1098,60 @@ main:focus {
   margin: 0;
 }
 
-.hero-meta div {
+.hero-meta div,
+.hero-focus li {
   padding-top: 14px;
   border-top: 1px solid var(--border-2);
+}
+
+/* Focus areas: same 2×2 rhythm as the meta grid, as a list */
+.hero-focus {
+  padding: 0;
+  list-style: none;
+}
+
+.hero-focus li {
+  display: grid;
+  gap: 6px;
+  transition: border-color var(--dur) var(--ease);
+}
+
+.hero-focus li:hover {
+  border-top-color: var(--accent-line);
+}
+
+.focus-index {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  color: var(--accent-fg);
+}
+
+.focus-label {
+  font-weight: 500;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+/* "I build. I engineer. I ship." */
+.hero-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.45em;
+  margin-top: clamp(14px, 2.2vh, 24px);
+  font-size: clamp(1.15rem, 0.85rem + 1.3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-2);
+}
+
+.hero-tagline span {
+  display: inline-block;
+}
+
+.hero-tagline span:last-child {
+  color: var(--accent-fg);
 }
 
 .hero-meta dt {
