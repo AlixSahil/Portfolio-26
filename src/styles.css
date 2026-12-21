@@ -1783,10 +1783,13 @@ main:focus {
 
 .pp--dialog.pp--image .pp-shot {
   height: auto;
+  background: var(--surface-solid);
 }
 
+/* Tall screenshots are letterboxed so the caption and thumbnails stay in view. */
 .pp--dialog .pp-image {
   height: auto;
+  max-height: min(58vh, 520px);
   object-fit: contain;
   animation: shot-in 0.45s var(--ease);
 }

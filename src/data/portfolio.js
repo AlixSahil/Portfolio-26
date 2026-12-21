@@ -178,6 +178,13 @@ export const projects = [
         771,
         'BEAT 2.0 sign-in screen with the gold BEAT logo over an illustrated distribution-network background.',
         'Sign-in screen from the redesigned interface.'
+      ),
+      shot(
+        'beat-signin-card',
+        1071,
+        868,
+        'Close-up of the BEAT 2.0 sign-in card: gold BEAT 2.0 logo, username and password fields, remember me, forgot password and a gold Sign In button.',
+        'Sign-in card up close: gold branding, remember me and password reset.'
       )
     ],
     repo: null,
@@ -325,7 +332,15 @@ export const projects = [
     outcome:
       'Gave plant operations end-to-end stock visibility with automated alerts before low-stock bottlenecks occur.',
     technologies: ['Oracle APEX', 'Oracle Database', 'PL/SQL', 'ORDS', 'Tailwind CSS', 'jQuery'],
-    image: null,
+    gallery: [
+      shot(
+        'inventory-login',
+        1600,
+        730,
+        'Smart Inventory Tracker sign-in page with the Aditya Birla Hindalco logo on a red concentric-arc background.',
+        'Branded sign-in for the Smart Inventory Tracker.'
+      )
+    ],
     repo: null,
     demo: null
   }
