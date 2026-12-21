@@ -42,7 +42,7 @@ export const navItems = [
 
 export const about = {
   statement:
-    'Full-stack developer based in Ranchi with an MCA from BIT Mesra, building scalable software that drives business efficiency and digital transformation.',
+    'I turn slow, manual processes into fast, reliable software that teams actually want to use. Built end to end, from the database to the interface.',
   paragraphs: [
     'My work sits close to real operational problems — inventory visibility, employee onboarding, distribution workflows, reporting and automation — built across modern web stacks, REST APIs, databases and AI-assisted tooling.'
   ],
