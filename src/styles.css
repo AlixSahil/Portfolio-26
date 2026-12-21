@@ -56,6 +56,7 @@
   --surface: rgba(255, 255, 255, 0.028);
   --surface-2: rgba(255, 255, 255, 0.055);
   --surface-solid: #131315;
+  --skill-tile: #060607;
   --glass: rgba(14, 14, 16, 0.66);
   --border: rgba(255, 255, 255, 0.085);
   --border-2: rgba(255, 255, 255, 0.16);
@@ -87,6 +88,7 @@
   --surface: rgba(255, 255, 255, 0.62);
   --surface-2: rgba(10, 10, 11, 0.045);
   --surface-solid: #ffffff;
+  --skill-tile: #111112;
   --glass: rgba(245, 244, 240, 0.74);
   --border: rgba(10, 10, 11, 0.09);
   --border-2: rgba(10, 10, 11, 0.17);
@@ -2935,47 +2937,66 @@ main:focus {
 
 .skills-bento {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 36px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .skill-group {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
+  gap: 22px;
+  overflow: hidden;
+  padding: clamp(20px, 2vw, 26px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--card-sheen);
+  transition:
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+/* Soft accent glow along the bottom edge */
+.skill-group::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-line), transparent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.skill-group:hover {
+  border-color: var(--border-2);
 }
 
 .skill-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-}
-
-.skill-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
+  gap: 16px;
 }
 
 .skill-icon {
   display: grid;
   place-items: center;
   flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--accent-soft);
-  color: var(--accent-fg);
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--border-2);
+  border-radius: 12px;
+  background: var(--skill-tile);
+  color: var(--accent);
   transition: transform 0.5s var(--ease);
 }
 
 .skill-icon svg {
-  width: 15px;
-  height: 15px;
+  width: 20px;
+  height: 20px;
 }
 
 .skill-group:hover .skill-icon {
@@ -2984,8 +3005,30 @@ main:focus {
 
 .skill-group h3 {
   margin: 0;
-  font-size: 1rem;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.15rem, 1rem + 0.45vw, 1.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-align: right;
+}
+
+.skill-group .tech-row {
+  gap: 8px;
+}
+
+.skill-group .tech-badge {
+  gap: 8px;
+  padding: 7px 12px 7px 10px;
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+/* Brand colours always on here, as in the reference; elsewhere they appear on hover. */
+.skill-group .tech-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--brand, var(--text-2));
 }
 
 .stack-proof {
@@ -3093,29 +3136,6 @@ main:focus {
 .stack-proof-chip:hover > svg:last-child {
   color: var(--accent-fg);
   transform: translate(2px, -2px);
-}
-
-.foundations {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 16px;
-  margin-top: 28px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-}
-
-.foundations-label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-3);
-}
-
-.foundations-list {
-  color: var(--text-2);
-  font-size: 0.88rem;
 }
 
 /* ==========================================================================
@@ -3917,6 +3937,10 @@ main:focus {
    ========================================================================== */
 
 @media (max-width: 1100px) {
+  .skills-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .work-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -436,26 +436,11 @@ export const certifications = [
 ];
 
 export const skillGroups = [
-  {
-    id: 'frontend',
-    title: 'Frontend & UI',
-    skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3']
-  },
-  {
-    id: 'backend',
-    title: 'Backend, APIs & Data',
-    skills: ['NestJS', 'Node.js', 'Express', 'FastAPI', 'Django', 'PostgreSQL', 'Oracle', 'MySQL', 'MongoDB', 'Firebase', 'Prisma', 'REST APIs', 'ORDS']
-  },
-  {
-    id: 'languages',
-    title: 'Languages & DevOps',
-    skills: ['Python', 'Java', 'C', 'SQL', 'PL/SQL', 'Docker', 'nginx', 'VPS', 'Git', 'GitHub']
-  },
-  {
-    id: 'ai',
-    title: 'Enterprise, AI & Tools',
-    skills: ['Oracle APEX', 'n8n', 'Claude', 'ChatGPT', 'GitHub Copilot', 'Google Antigravity', 'Scikit-learn', 'Keras', 'Pandas', 'Razorpay', 'Tally ERP', 'WordPress', 'jQuery']
-  }
+  { id: 'frontend', title: 'Frontend', skills: ['React', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Tailwind CSS'] },
+  { id: 'backend', title: 'Backend', skills: ['Node.js', 'Express', 'Next.js', 'Django', 'FastAPI'] },
+  { id: 'languages', title: 'Languages', skills: ['Python', 'Java', 'C', 'SQL', 'PL/SQL'] },
+  { id: 'databases', title: 'Databases', skills: ['Oracle', 'PostgreSQL', 'MySQL', 'MongoDB', 'Firebase'] },
+  { id: 'engineering', title: 'Software Engineering', skills: ['OOP', 'DSA', 'System Design', 'SDLC', 'Optimization'] },
+  { id: 'tools', title: 'Tools', skills: ['Git', 'Docker', 'Oracle APEX', 'WordPress', 'VPS'] },
+  { id: 'ai', title: 'AI & Automation', skills: ['Claude', 'ChatGPT', 'GitHub Copilot', 'Google Antigravity', 'n8n'] }
 ];
-
-export const foundations = ['Data Structures & Algorithms', 'Object-Oriented Programming', 'System Design', 'SDLC', 'Optimization'];

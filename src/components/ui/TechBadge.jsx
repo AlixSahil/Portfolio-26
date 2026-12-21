@@ -4,11 +4,11 @@ import {
   SiNodedotjs, SiExpress, SiNestjs, SiDjango, SiFastapi, SiPostgresql, SiMysql, SiMongodb,
   SiFirebase, SiPrisma, SiDocker, SiNginx, SiGit, SiGithub, SiPython, SiOpenjdk, SiC,
   SiClaude, SiGithubcopilot, SiN8N, SiScikitlearn, SiKeras, SiPandas, SiWordpress,
-  SiRazorpay, SiJquery
+  SiRazorpay, SiJquery, SiGoogle
 } from 'react-icons/si';
 import {
-  LuDatabase, LuBraces, LuWorkflow, LuServer, LuTerminal, LuBot, LuSparkles, LuBlocks,
-  LuFileText, LuBrainCircuit, LuCodeXml
+  LuDatabase, LuBraces, LuWorkflow, LuServer, LuTerminal, LuBot, LuBlocks,
+  LuFileText, LuBrainCircuit, LuCodeXml, LuBoxes, LuBinary, LuNetwork, LuRefreshCcw, LuGauge
 } from 'react-icons/lu';
 
 // [icon, brand colour on hover]. Vendors whose marks are trademark-restricted (Oracle,
@@ -18,8 +18,8 @@ const ICONS = {
   'Next.js': [SiNextdotjs, null],
   JavaScript: [SiJavascript, '#F0DB4F'],
   TypeScript: [SiTypescript, '#3178C6'],
-  HTML5: [SiHtml5, '#E34F26'],
-  CSS3: [SiCss, '#2f8fe0'],
+  HTML: [SiHtml5, '#E34F26'],
+  CSS: [SiCss, '#2f8fe0'],
   'Tailwind CSS': [SiTailwindcss, '#06B6D4'],
   'Node.js': [SiNodedotjs, '#5FA04E'],
   Express: [SiExpress, null],
@@ -48,7 +48,7 @@ const ICONS = {
   Claude: [SiClaude, '#D97757'],
   ChatGPT: [LuBot, '#10A37F'],
   'GitHub Copilot': [SiGithubcopilot, null],
-  'Google Antigravity': [LuSparkles, '#4285F4'],
+  'Google Antigravity': [SiGoogle, '#4285F4'],
   n8n: [SiN8N, '#EA4B71'],
   'Scikit-learn': [SiScikitlearn, '#F7931E'],
   Keras: [SiKeras, '#D00000'],
@@ -58,7 +58,12 @@ const ICONS = {
   WordPress: [SiWordpress, '#3c9ad6'],
   Razorpay: [SiRazorpay, '#3395FF'],
   'Tally ERP': [LuFileText, null],
-  jQuery: [SiJquery, '#3a9ae0']
+  jQuery: [SiJquery, '#3a9ae0'],
+  OOP: [LuBoxes, '#7c8cf5'],
+  DSA: [LuBinary, '#a78bfa'],
+  'System Design': [LuNetwork, '#2bb5a0'],
+  SDLC: [LuRefreshCcw, '#e8a33d'],
+  Optimization: [LuGauge, '#e35d7a']
 };
 
 export function TechIcon({ name, className = 'tech-icon' }) {

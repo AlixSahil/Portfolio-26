@@ -4,22 +4,29 @@ import {
   LuPanelsTopLeft,
   LuServer,
   LuCodeXml,
+  LuDatabase,
+  LuCog,
+  LuWrench,
   LuSparkles,
   LuArrowUpRight,
   LuX,
   LuBriefcase,
   LuFolderGit2
 } from 'react-icons/lu';
-import { skillGroups, foundations, projects, experience } from '../../data/portfolio.js';
+import { skillGroups, projects, experience } from '../../data/portfolio.js';
 import SectionHeader from '../ui/SectionHeader.jsx';
 import { Reveal, RevealItem, EASE } from '../ui/Reveal.jsx';
 import TechBadge, { TechIcon } from '../ui/TechBadge.jsx';
 import { scrollToTarget } from '../../hooks/useSmoothScroll.js';
+import { trackSpotlight } from '../../hooks/spotlight.js';
 
 const groupIcons = {
   frontend: LuPanelsTopLeft,
   backend: LuServer,
   languages: LuCodeXml,
+  databases: LuDatabase,
+  engineering: LuCog,
+  tools: LuWrench,
   ai: LuSparkles
 };
 
@@ -72,14 +79,17 @@ export default function Skills({ onOpenProject }) {
           {skillGroups.map(group => {
             const Icon = groupIcons[group.id] || LuCodeXml;
             return (
-              <RevealItem as="article" key={group.id} className={`skill-group skill-group--${group.id}`}>
+              <RevealItem
+                as="article"
+                key={group.id}
+                className={`skill-group skill-group--${group.id} spotlight`}
+                onPointerMove={trackSpotlight}
+              >
                 <div className="skill-head">
-                  <div className="skill-title-wrap">
-                    <span className="skill-icon" aria-hidden="true">
-                      <Icon />
-                    </span>
-                    <h3>{group.title}</h3>
-                  </div>
+                  <span className="skill-icon" aria-hidden="true">
+                    <Icon />
+                  </span>
+                  <h3>{group.title}</h3>
                 </div>
                 <ul className="tech-row" aria-label={group.title}>
                   {group.skills.map(skill => {
@@ -170,10 +180,6 @@ export default function Skills({ onOpenProject }) {
           )}
         </AnimatePresence>
 
-        <Reveal className="foundations">
-          <p className="foundations-label">Foundations</p>
-          <p className="foundations-list">{foundations.join(' · ')}</p>
-        </Reveal>
       </div>
     </section>
   );
