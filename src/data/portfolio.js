@@ -54,7 +54,7 @@ export const navItems = [
 
 export const about = {
   statement:
-    'I design and build reliable software for everyday business operations, with equal focus on user experience and engineering quality.',
+    'I build dependable software for day-to-day operations, engineered to perform well and designed to be easy to use.',
   paragraphs: [
     'My work sits close to real operational problems — inventory visibility, employee onboarding, distribution workflows, reporting and automation — built across modern web stacks, REST APIs, databases and AI-assisted tooling.'
   ],
